@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        document.write("<h1>Exercice 1</h1>");
+        const produits = ["PC HP", "PC Dell", "PC Lenovo","Clavier Logitech", "Souris HP" ]; 
+
+        document.write("premier produit : ", produits[0], "<br>troisieme produits : ", produits[2],"<br>");
+
+        document.write("Nombre de produits : ",produits.length,"<br>");
+
+        document.write("Ajoutage de produit Ecran Samsung à la fin de tableau par la fonction push <br>");produits.push("Ecran Samsung");
+
+        document.write("Ajoutage de produit Tablette Samsung à le debut de tableau par la fonction unshift <br>");produits.unshift("Tablette Samsung");
+
+        document.write("verification si il y a un produit PC Dell dans le tableau par la fonction includes : ",produits.includes("PC Dell")," <br>");
+
+        document.write("L'index du produit PC Lenovo : ",produits.indexOf("PC Lenovo"));
+
+        document.write("<h3>liste des produits avec boucle for : </h3><br>")
+       
+        for(let i=0;i<produits.length;i++){
+            document.write("Produit ",i+1," : ",produits[i],"<br>");
+        }
+
+        document.write("<h3>liste des produits avec boucle forEach : </h3><br>")
+         let i=0;
+        produits.forEach((p)=>{
+            i++;
+            document.write("Produit ",i," : ",p,"<br>");
+            
+        });
+
+        document.write("Supression du produit Clavier Logitech avec fonction splice()<br>");produits.splice(produits.indexOf('Clavier Logitech'),1);
+
+
+        document.write("Ajoutage du produit Webcam Logitech avec fonction splice()<br>");produits.splice(0,-1,'Webcam Logitech');
+
+        document.write("Supression du produit Clavier Logitech avec fonction splice()<br>");produits.splice(produits.indexOf('PC HP'),-1,"PC Asus");
+
+        let first2=produits.slice(0,2);
+        document.write("Les deux premiers produits : ",first2,"<br>");
+
+        let tous=produits.slice(0);
+        document.write("Les produits : ",tous,"<br>");  
+        
+        document.write("Les produits : ",produits.join(", "),"<br><hr>");  
+        document.write("<h1>Exercice 2</h1>"); 
+        //EX2
+        const produit = { id: 1, nom: "PC HP", prix: 5000, categorie: "Informatique", stock: 10 }; 
+        
+        document.write("Nom : ",produit.nom,", Prix : ",produit.prix,"<br>");
+        produit.prix=6000;
+        document.write("Modification du prix : ",produit.prix,"<br>");
+        produit.marque="Hewlett Packard";
+        delete produit.stock;
+        document.write("affichage des infos de produit avec boucle for ... in<br>")
+
+        for (let p in produit){
+            document.write(p," : ",produit[p],"<br>");
+        }
+
+        function calculerTotal(prix,quantite){
+            return prix*quantite;
+        }
+        
+        document.write("Le prix total est : ",calculerTotal(produit.prix,5)," DH<br>");
+
+        const calculeTotal = (prix,quantite)=>prix*quantite;
+
+        document.write("Le prix total est : ",calculeTotal(produit.prix,5)," DH<br>");
+
+        function afficherProduit(listeProduits, nomRecherche){
+            const produitTrouve = listeProduits.find(p => p.nom === nomRecherche);
+            if (!produitTrouve){
+                document.write("Il n'existe pas<br>");
+                return;
+            }
+            document.write(`Nom : ${produitTrouve.nom}, Prix : ${produitTrouve.prix} DH, Catégorie : ${produitTrouve.categorie}<br>`);
+        }
+        afficherProduit([produit],"PC HP")
+        document.write("<hr>");
+
+        document.write("<h1>Exercice 3</h1>");
+
+        const products = [ 
+                        { id: 1, nom: "PC HP", prix: 5000, categorie: "Informatique", stock: 10 }, 
+                        { id: 2, nom: "PC Dell", prix: 6500, categorie: "Informatique", stock: 5 }, 
+                        { id: 3, nom: "Souris Logitech", prix: 150, categorie: "Accessoires", stock: 20 }, 
+                        { id: 4, nom: "Clavier HP", prix: 250, categorie: "Accessoires", stock: 15 }, 
+                        { id: 5, nom: "PC Lenovo", prix: 4500, categorie: "Informatique", stock: 8 }, 
+                        { id: 6, nom: "Écran Samsung", prix: 1800, categorie: "Informatique", stock: 0 } 
+                        ]; 
+
+
+
+        let productNames=products.map(p=>p.nom);
+        document.write(productNames,"<br>");
+
+        let productPrices=products.map(p=>p.prix);
+        document.write(productPrices,"<br>");
+
+        let productDetails=products.map(p=>`${p.nom} - ${p.prix} DH<br>`);
+        document.write(productDetails);
+
+
+
+
+        let productSup1K=products.filter(p=>p.prix>1000);
+        document.write(productSup1K.map(p=>`${p.nom} - ${p.prix} DH<br>`));
+
+        let productInfo=products.filter(p=>p.categorie=="Informatique");
+        document.write(productInfo.map(p=>`${p.nom} `));
+
+        let productSup0=products.filter(p=>p.stock>0);
+        document.write(productSup1K.map(p=>`${p.nom}<br>`));
+
+        let productarnd1K=products.filter(p=>(p.prix>200 && p.prix<5000));
+        document.write(productarnd1K.map(p=>`${p.nom} - ${p.prix} DH<br>`));
+
+
+
+        let id3=products.find(p=>p.id===3);
+        document.write(id3.nom,"<br>");
+
+        let p5000=products.find(p=>p.prix>5000);
+        document.write(p5000.nom,"<br><hr>");
+
+        afficherProduit(products,"PC Dell");
+        document.write("<hr>");
+
+        let productos=[...products];
+
+        productos.push({id: 7,nom: "Casque RAZER", prix: 1200, categorie: "Accessoires", stock: 5});
+
+        productos = productos.map(p=>p.id==2?{...p,prix: 6000}:p);
+
+        document.write(productos===products,"<br>");
+       
+        document.write("<h3>Croissant</h3>");
+        let sortedAsc =[...products].sort((a,b)=>a.prix-b.prix);
+        document.write(sortedAsc.map(p=>`${p.nom}-${p.prix}<br>`));
+        document.write("<h3>Decroissant</h3>");
+        let sortedDesc =[...products].sort((a,b)=>b.prix-a.prix);
+        document.write(sortedDesc.map(p=>`${p.nom}-${p.prix}<br>`));
+        document.write("<hr>")      
+    </script>
+</body>
+</html>

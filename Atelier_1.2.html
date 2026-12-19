@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="title">Gestion des produits</h1>
+    <form action="">
+        <input type="text" name="" id="">
+        <button type="button">Ajouter</button>
+    </form>
+    <script>
+        let title=document.getElementById("title");
+        let input=document.querySelector("input");
+        let cards=document.querySelectorAll(".card");
+
+        title.textContent="Page des produits";
+        title.style.color="magenta";
+        title.classList.add("title");
+        title.classList.remove("title");
+        title.classList.toggle("title");
+
+        
+
+        input.addEventListener("input",function(){
+            input.style.background="yellow";
+        });
+
+        
+
+        let button=document.querySelector("button");
+
+       
+
+        let paragraph = document.createElement("p");
+        document.body.appendChild(paragraph);
+
+
+
+        async function chargerProduits() {
+            try{
+            const reponse = await fetch("https://fakestoreapi.com/products");
+
+            if(!reponse.ok){
+            throw new Error("Erreur HTTP : ",reponse.status);
+            }
+
+            const data = await reponse.json();
+            console.log(data);  
+            const produitsFormates = data.map(item => ({ id: item.id, nom: item.title, prix: item.price, categorie: item.category, image: item.image }));
+
+            produitsFormates.map(p=>{
+                let div=document.createElement("div");
+                div.innerHTML=`<img src='${p.image}' alt='Produit'><h3>${p.nom}</h3><p>Prix : ${p.prix}</p><p>Categorie : ${p.categorie}</p>`;
+                document.body.appendChild(div);
+            });
+
+            }catch(err){
+                console.error("Error : ",err);
+            }
+           
+            
+        }
+
+        button.addEventListener("click",function(){
+                button.style.color="red";
+                console.log(input.value);
+                input.value="";
+                chargerProduits();
+            });
+
+           
+
+
+
+
+
+    </script>
+</body>
+</html>
